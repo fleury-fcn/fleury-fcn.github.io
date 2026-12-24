@@ -24,11 +24,11 @@
   "cta.cv": "Télécharger mon CV",
   "hx.chat.label": "Démonstration interactive de Halal Assistant",
   "hx.chat.tag": "démo",
-  "hx.q1": "Je veux du lait halal, tu me proposes quoi ?",
+  "hx.q1": "🥛 Je veux du lait halal, tu me proposes quoi ?",
   "hx.a1.html": "<p>J'ai trouvé 5 produits pour « lait halal ». Vérifiez la fiche avant d'acheter.</p><ul><li><strong>Goldium crémeux</strong> : <b class=\"st st-ok\">compatible</b>, label halal déclaré par des contributeurs, non vérifié. <a href=\"https://halalopenfoodfacts.org/product.html?code=6111259092495\" target=\"_blank\" rel=\"noopener\">Voir la fiche</a></li><li><strong>Code 6111259092525</strong> : <b class=\"st st-warn\">ambigu</b>. Ingrédient sensible : présure / caillette. <a href=\"https://halalopenfoodfacts.org/product.html?code=6111259092525\" target=\"_blank\" rel=\"noopener\">Voir la fiche</a></li></ul>",
-  "hx.q2": "Les Chamallow sont-ils halal ?",
+  "hx.q2": "🍬 Les Chamallow sont-ils halal ?",
   "hx.a2.html": "<p><strong>Chamallow</strong> (Haribo) : <b class=\"st st-warn\">douteux</b>.</p><ul><li>Ingrédient sensible : gélatine, d'origine non précisée.</li><li>Aucune certification halal vérifiée.</li></ul><p>Vérifiez l'emballage avant d'acheter. <a href=\"https://halalopenfoodfacts.org/product.html?code=3103220046159\" target=\"_blank\" rel=\"noopener\">Voir la fiche</a></p>",
-  "hx.q3": "Des bonbons sans porc ni alcool ?",
+  "hx.q3": "🍭 Des bonbons sans porc ni alcool ?",
   "hx.a3.html": "<p>Deux exemples <b class=\"st st-ok\">compatibles</b> d'après les ingrédients :</p><ul><li><strong>Dragibus</strong> (Haribo) : ni alcool ni porc dans les ingrédients. <a href=\"https://halalopenfoodfacts.org/product.html?code=3103220040409\" target=\"_blank\" rel=\"noopener\">Voir la fiche</a></li><li><strong>Scoubidou</strong> (Lutti) : ni alcool ni porc dans les ingrédients. <a href=\"https://halalopenfoodfacts.org/product.html?code=3116740027317\" target=\"_blank\" rel=\"noopener\">Voir la fiche</a></li></ul><p>Aucune certification vérifiée et la composition peut changer : vérifiez l'emballage.</p>",
   "hx.suggest": "Essayez :",
   "hx.ask.label": "Rechercher un produit dans la vraie base",
@@ -153,7 +153,6 @@
   "es.k3": "J'étudie",
   "es.v3": "Master 1 Modélisation des données, Université de Lille, après un master en statistique appliquée et une licence en actuariat",
   "es.k4": "Je parle",
-  "es.v4": "Français, et anglais avancé",
   "pr.title": "Projets",
   "pr.filter": "Afficher les projets",
   "pr.all": "Tous",
@@ -199,5 +198,7 @@
   "p11.title": "Pipeline Databricks vers PostgreSQL",
   "p11.desc": "Synchronisation incrémentale : 200 000 lignes traitées, 18 000 doublons supprimés.",
   "p11.d1": "Architecture médaillon (Bronze, Silver) avec Delta Lake et Change Data Feed.",
-  "p11.d2": "UPSERT idempotent, déduplication et réconciliation automatisée."
+  "p11.d2": "UPSERT idempotent, déduplication et réconciliation automatisée.",
+  "es.v4a": "Français",
+  "es.v4b": "Anglais avancé"
 }

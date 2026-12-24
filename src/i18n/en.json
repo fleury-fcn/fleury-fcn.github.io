@@ -24,11 +24,11 @@
   "cta.cv": "Download my CV",
   "hx.chat.label": "Interactive demo of Halal Assistant",
   "hx.chat.tag": "demo",
-  "hx.q1": "I want halal milk, what do you suggest?",
+  "hx.q1": "🥛 I want halal milk, what do you suggest?",
   "hx.a1.html": "<p>I found 5 products for “halal milk”. Check the record before buying.</p><ul><li><strong>Goldium crémeux</strong>: <b class=\"st st-ok\">compatible</b>, halal label declared by contributors, not verified. <a href=\"https://halalopenfoodfacts.org/product.html?code=6111259092495\" target=\"_blank\" rel=\"noopener\">View record</a></li><li><strong>Code 6111259092525</strong>: <b class=\"st st-warn\">ambiguous</b>. Sensitive ingredient: rennet. <a href=\"https://halalopenfoodfacts.org/product.html?code=6111259092525\" target=\"_blank\" rel=\"noopener\">View record</a></li></ul>",
-  "hx.q2": "Are Chamallows halal?",
+  "hx.q2": "🍬 Are Chamallows halal?",
   "hx.a2.html": "<p><strong>Chamallow</strong> (Haribo): <b class=\"st st-warn\">doubtful</b>.</p><ul><li>Sensitive ingredient: gelatin of unspecified origin.</li><li>No verified halal certification.</li></ul><p>Check the packaging before buying. <a href=\"https://halalopenfoodfacts.org/product.html?code=3103220046159\" target=\"_blank\" rel=\"noopener\">View record</a></p>",
-  "hx.q3": "Any sweets without pork or alcohol?",
+  "hx.q3": "🍭 Any sweets without pork or alcohol?",
   "hx.a3.html": "<p>Two <b class=\"st st-ok\">compatible</b> examples based on the ingredients:</p><ul><li><strong>Dragibus</strong> (Haribo): no alcohol or pork in the ingredients. <a href=\"https://halalopenfoodfacts.org/product.html?code=3103220040409\" target=\"_blank\" rel=\"noopener\">View record</a></li><li><strong>Scoubidou</strong> (Lutti): no alcohol or pork in the ingredients. <a href=\"https://halalopenfoodfacts.org/product.html?code=3116740027317\" target=\"_blank\" rel=\"noopener\">View record</a></li></ul><p>No verified certification, and recipes can change: check the packaging.</p>",
   "hx.suggest": "Try:",
   "hx.ask.label": "Search a product in the real database",
@@ -153,7 +153,6 @@
   "es.k3": "Studying",
   "es.v3": "Master 1 in Data Modeling, Université de Lille, after a master's in applied statistics and a bachelor's in actuarial science",
   "es.k4": "Languages",
-  "es.v4": "French, and advanced English",
   "pr.title": "Projects",
   "pr.filter": "Show projects",
   "pr.all": "All",
@@ -199,5 +198,7 @@
   "p11.title": "Databricks to PostgreSQL pipeline",
   "p11.desc": "Incremental sync: 200,000 rows processed, 18,000 duplicates removed.",
   "p11.d1": "Medallion architecture (Bronze, Silver) with Delta Lake and Change Data Feed.",
-  "p11.d2": "Idempotent UPSERT, deduplication and automated reconciliation."
+  "p11.d2": "Idempotent UPSERT, deduplication and automated reconciliation.",
+  "es.v4a": "French",
+  "es.v4b": "Advanced English"
 }

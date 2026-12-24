@@ -36,6 +36,13 @@ main > :not(.hero):not(.contact) :focus-visible{ outline-color:var(--link); }
 .skip-link{ position:fixed; left:12px; top:-80px; z-index:200; padding:10px 16px; background:var(--cta); color:var(--on-cta); font-weight:600; }
 .skip-link:focus{ top:12px; }
 
+/* Emojis et drapeaux (drapeaux en SVG : Windows n'affiche pas les drapeaux emoji) */
+.emo{ display:inline-block; margin-right:.4em; font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; font-weight:400; font-size:.92em; letter-spacing:0; line-height:1; }
+h2 .emo{ font-size:.72em; vertical-align:.06em; margin-right:.28em; } h3 .emo{ font-size:.85em; }
+.flag{ display:inline-block; width:1.35em; height:auto; aspect-ratio:3/2; vertical-align:-.12em; margin-right:.4em; border-radius:2px; box-shadow:0 0 0 1px rgba(20,38,31,.18); }
+.links a,.socials a{ white-space:nowrap; }
+.langs{ display:grid; gap:4px; }
+
 /* En-tête : le CV reste toujours à portée */
 .header{ position:sticky; top:0; z-index:100; height:var(--head); background:var(--hero); color:var(--on-hero); }
 .nav{ height:100%; display:flex; align-items:center; gap:20px; }
@@ -61,7 +68,7 @@ main > :not(.hero):not(.contact) :focus-visible{ outline-color:var(--link); }
   .menu-links a{ display:block; padding:14px 0; font:600 1.4rem var(--display); }
   html.no-js .menu-btn{ display:none; }
 }
-@media (max-width:359px){ .brand{ font-size:.86rem !important; } }
+@media (max-width:359px){  .brand{ font-size:.86rem !important; } }
 
 @media (max-width:479px){ .theme-btn{ display:none; } .brand{ font-size:1rem; } .nav{ gap:8px; } .nav-tools{ gap:2px; } .nav-cv{ padding:7px 13px; } .lang a{ padding:8px 5px; } }
 
@@ -180,9 +187,16 @@ html.no-js .hx-suggest{ display:none; }
 
 /* Contact */
 .contact{ --on-hero:var(--on-strip); --hero:var(--strip); --pop:var(--bar); --cta:var(--bar); --on-cta:#14261F; background:var(--strip); color:var(--on-strip); margin-top:clamp(72px, 9vw, 120px); padding-block:clamp(64px, 8vw, 110px) 28px; }
-.contact h2{ max-width:14ch; } .contact .lead{ margin-top:18px; }
+.contact h2{ max-width:17ch; } .contact .lead{ margin-top:18px; }
 .copy-status{ min-height:1.7em; margin-top:10px; color:var(--pop); }
 .socials{ display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:16px; } .foot{ margin-top:64px; opacity:.85; font-size:.95rem; }
+
+@media (max-width:479px){
+  .lang .lt{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .lang a{ padding:10px 6px; } .lang .flag{ width:26px; margin:0; } .lang a[aria-current="page"] .flag{ outline:2px solid var(--pop); outline-offset:2px; }
+  .contact .btn-main{ font-size:.95rem; padding-inline:16px; }
+}
+@media (max-width:359px){ .contact .btn-main{ font-size:.8rem; padding-inline:12px; } .lang .flag{ width:20px; } .lang a{ padding:10px 4px; } .nav{ gap:4px; } .nav-cv{ padding:7px 9px; } .menu-btn{ width:34px; } .links a,.socials a{ white-space:normal; } }
 
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *,*::before,*::after{ animation:none !important; transition:none !important; } }
 @media print{ .header,.hx-suggest,.hx-ask,.filter{ display:none; } }
