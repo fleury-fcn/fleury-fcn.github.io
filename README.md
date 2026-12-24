@@ -4,7 +4,7 @@
 
 Portfolio of **Fleury Niyokwizera**, Data Engineer and first-year Master's student in **Data Modeling** at **Université de Lille**.
 
-🔎 **Available now for a work-study position or internship**: Data Engineer, AI Engineer, Data Analyst, Data Scientist or BI, in France or Belgium.
+🔎 **Available for a 3 to 4 month internship from April 2027, and for remote freelance work**: Data Engineer, AI Engineer, Data Analyst, Data Scientist or BI, in France or Belgium.
 
 ## ✨ Highlights
 
@@ -17,7 +17,7 @@ Portfolio of **Fleury Niyokwizera**, Data Engineer and first-year Master's stude
 A static site served by GitHub Pages from `main`, with no framework and no animation library.
 
 - **Two real pages**: `/` (French) and `/en/` (English), generated from one template. The language switch is instant with JavaScript and falls back to a normal link without it.
-- **Design**: cobalt and peach (from the portrait), Bricolage Grotesque for headings, Geist for text, both self-hosted. Light by default, dark theme available.
+- **Design**: sage and deep green with a peach accent from the portrait, Bricolage Grotesque for headings, Geist for text, both self-hosted. Light by default, dark theme available. The palette lives in two blocks at the top of `assets/css/style.css`.
 - **First screen**: name, role, availability, CV and email, then the "9 h to 55 min" bar drawn to scale. The CV button stays in the header.
 - **Projects**: real screenshots, a filter by field, and an interactive Halal Assistant demo built from real product records. A live product search is coded in `assets/js/assistant.js` behind `LIVE_SEARCH = false`: enable it once `/proxy/v2/search` and `/proxy/v2/product` allow requests from `https://fleury-fcn.github.io`.
 - **Accessibility**: semantic HTML, visible focus, skip link, `prefers-reduced-motion` respected, content readable without JavaScript.
@@ -28,11 +28,9 @@ A static site served by GitHub Pages from `main`, with no framework and no anima
 .
 ├── src/
 │   ├── template.html          # Page markup
-│   ├── i18n/fr.json, en.json  # All page texts
-│   └── cv/cv.json             # CV content (French and English)
+│   └── i18n/fr.json, en.json  # All page texts
 ├── scripts/
 │   ├── build.mjs              # Generates index.html, en/index.html, sitemap.xml, fonts
-│   ├── cv.mjs                 # Generates both CV PDFs
 │   ├── images.mjs             # Optimised images
 │   └── og.html, og.mjs        # Share images
 ├── index.html, en/index.html  # GENERATED
@@ -50,7 +48,7 @@ npm run serve        # preview on http://localhost:8765
 - **Change a text**: edit the key in `src/i18n/fr.json` **and** `src/i18n/en.json`, then `npm run build`. Keys ending in `.html` may contain HTML; the others are escaped.
 - **Change the layout**: edit `src/template.html`. Put `data-i18n="key"` on an empty element, or `data-i18n-attr="alt=key;href=key"` for attributes. The build stops if a key is missing in one language.
 - **Do not edit** `index.html` or `en/index.html` directly: they are overwritten by the build.
-- **Update the CVs**: edit `src/cv/cv.json`, then `npm run cv` (needs Google Chrome). It stops if a CV no longer fits on one page.
+- **Replace a CV**: upload the PDF to `assets/` with the same file name. No build needed.
 - **Images**: `npm run images`. **Share images**: `npm run serve`, then `npm run og` in another terminal.
 
 ## 🚀 Deployment

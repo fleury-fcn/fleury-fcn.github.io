@@ -45,7 +45,7 @@
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(theme){
     if(theme === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
-    themeMeta.setAttribute('content', theme === 'dark' ? '#0c1230' : '#1D35D8');
+    themeMeta.setAttribute('content', theme === 'dark' ? '#17382F' : '#C9D5CA');
     document.dispatchEvent(new CustomEvent('themechange'));
   }
   applyTheme(root.dataset.theme);
