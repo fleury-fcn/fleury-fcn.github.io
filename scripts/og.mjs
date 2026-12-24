@@ -3,7 +3,8 @@
 import puppeteer from 'puppeteer-core';
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  headless: 'new'
+  headless: 'new',
+  args: process.env.CHROME_ARGS ? process.env.CHROME_ARGS.split(' ') : []
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 1200, height: 630 });

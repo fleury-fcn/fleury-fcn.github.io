@@ -8,10 +8,12 @@ mkdirSync(OUT, { recursive: true });
 
 const jobs = [
   // source, nom de sortie, largeurs, formats
-  ['assets/fleury-desk.jpg', 'fleury-desk', [480, 800], ['avif', 'webp', 'jpg']],  // photo « À propos »
   ['assets/fleury.jpg', 'fleury', [480], ['jpg']],                                  // données structurées
-  ['assets/fleury-cut.png', 'fleury-cut', [360, 640], ['avif', 'webp', 'png']],     // hero (photo détourée)
-  ['assets/img/halal-assistant-hoff.jpg', 'halal-assistant-hoff', [1600], ['jpg']]  // capture réelle (lien)
+  ['assets/fleury-cut.png', 'fleury-cut', [640, 1000], ['avif', 'webp', 'png']],    // accueil et CV
+  ['assets/img/halal-assistant-hoff.jpg', 'shot-hoff', [800, 1600], ['avif', 'jpg']],
+  ['assets/shots/pricewatch.png', 'shot-pricewatch', [800, 1600], ['avif', 'jpg']],
+  ['assets/shots/fraud.png', 'shot-fraud', [800, 1600], ['avif', 'jpg']],
+  ['assets/shots/health.png', 'shot-health', [800, 1600], ['avif', 'jpg']]
 ];
 
 const encode = {

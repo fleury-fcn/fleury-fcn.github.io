@@ -1,31 +1,25 @@
-// Hero : compteurs, phrase changeante, conversation Halal Assistant,
-// recherche dans la base, bloc « en direct », parallaxe.
-// Sans JS, le hero reste complet (premier échange visible, formulaire
-// qui ouvre la vraie recherche du site). Mouvement réduit : pas de boucle,
-// pas de frappe, pas de parallaxe.
+// Halal Assistant : conversation de démonstration et recherche dans la base.
+// Sans JS, le premier échange reste visible et le formulaire ouvre la vraie recherche.
 
 (function(){
   'use strict';
   const root = document.documentElement;
-  const hero = document.querySelector('.hx');
+  const hero = document.querySelector('.asst');
   if(!hero) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   const FOOD = 'https://halalopenfoodfacts.org';
   // Recherche en direct : les endpoints /proxy/v2/search et /proxy/v2/product
   // n'autorisent pas encore les requêtes venant d'un autre domaine (CORS).
   // Passer à true après avoir ajouté « Access-Control-Allow-Origin:
   // https://fleury-fcn.github.io » sur ces deux routes côté serveur.
   const LIVE_SEARCH = false;
-  const GH_USER = 'fleury-fcn';
 
   const lang = () => (window.FN && window.FN.getLang()) || (root.lang === 'en' ? 'en' : 'fr');
   const dict = () => window.FN ? window.FN.getDict(lang()).catch(() => ({})) : Promise.resolve({});
   const fmt = (n, dec = 0) => Number(n).toLocaleString(root.lang, { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const fill = (str, vars) => String(str || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const idle = (fn, ms) => window.requestIdleCallback ? requestIdleCallback(fn, { timeout: ms }) : setTimeout(fn, ms);
 
   function fetchJSON(url, ms = 6000){
     const ctrl = new AbortController();
@@ -35,54 +29,8 @@
       .finally(() => clearTimeout(timer));
   }
 
-  // Le hero est-il visible ? (met en pause boucles et parallaxe hors écran)
-  let heroVisible = true;
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(hero);
-  const active = () => heroVisible && !document.hidden;
-
   /* ------------------------------------------------------------------
-     1. Compteurs : s'incrémentent à l'ouverture
-     ------------------------------------------------------------------ */
-  (function counters(){
-    if(reduced) return;
-    const els = [...hero.querySelectorAll('.hx-count')];
-    const start = performance.now() + 250, dur = 1700;
-    const ease = t => 1 - Math.pow(1 - t, 3);
-    function frame(now){
-      const t = Math.min(1, Math.max(0, (now - start) / dur));
-      els.forEach(el => {
-        const to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10);
-        el.textContent = fmt(to * ease(t), dec);
-      });
-      if(t < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
-
-  /* ------------------------------------------------------------------
-     2. Phrase changeante, effet machine à écrire
-     ------------------------------------------------------------------ */
-  (function rotator(){
-    const el = hero.querySelector('.hx-rot-word');
-    if(!el || reduced) return;
-    let i = 0;
-    async function loop(){
-      for(;;){
-        const words = (el.dataset.words || el.textContent).split('|');
-        const word = words[i % words.length];
-        await wait(2400);
-        while(!active()) await wait(500);
-        for(let n = el.textContent.length; n >= 0; n--){ el.textContent = el.textContent.slice(0, n); await wait(28); }
-        i++;
-        const next = (el.dataset.words || word).split('|')[i % words.length];
-        for(let n = 1; n <= next.length; n++){ el.textContent = next.slice(0, n); await wait(55); }
-      }
-    }
-    loop();
-  })();
-
-  /* ------------------------------------------------------------------
-     3. Conversation Halal Assistant
+     Conversation Halal Assistant
      ------------------------------------------------------------------ */
   const chat = hero.querySelector('.hx-chat');
   const log = chat.querySelector('.hx-chat-log');
@@ -160,15 +108,14 @@
     await typeInto(a, 10, id);
   }
 
-  async function autoLoop(){
-    let n = 1;
-    await wait(500);
-    while(autoplay){
-      while(!active()){ await wait(600); if(!autoplay) return; }
-      await playExample(n, { animate: true });
-      await wait(5200);
-      n = n % 3 + 1;
-    }
+  // Un seul échange joué quand le bloc arrive à l'écran, puis le visiteur essaie
+  function playOnce(){
+    const io = new IntersectionObserver(([e]) => {
+      if(!e.isIntersecting) return;
+      io.disconnect();
+      if(autoplay) playExample(1, { animate: true });
+    }, { threshold: 0.5 });
+    io.observe(chat);
   }
 
   // Interaction : le visiteur reprend la main, la boucle s'arrête
@@ -291,92 +238,6 @@
     if(!autoplay) playExample(current ? current.dataset.ex : 1, { animate: false });
   });
 
-  if(autoplay) autoLoop();
-
-  /* ------------------------------------------------------------------
-     4. Bloc « en direct » : état des sites et activité GitHub
-     ------------------------------------------------------------------ */
-  function relTime(iso){
-    const diff = (new Date(iso).getTime() - Date.now()) / 1000;
-    const rtf = new Intl.RelativeTimeFormat(root.lang, { numeric: 'auto' });
-    const units = [['day', 86400], ['hour', 3600], ['minute', 60]];
-    for(const [u, s] of units) if(Math.abs(diff) >= s) return rtf.format(Math.round(diff / s), u);
-    return rtf.format(Math.round(diff), 'second');
-  }
-
-  async function live(){
-    const box = hero.querySelector('.hx-live');
-    if(!box) return;
-    const d = await dict();
-    const sites = [...box.querySelectorAll('[data-site]')];
-    await Promise.all(sites.map(async li => {
-      const val = li.querySelector('.hx-live-val');
-      try{
-        const s = await fetchJSON(`${li.dataset.site}/proxy/stats`);
-        if(typeof s.total !== 'number') throw new Error('format');
-        li.classList.add('is-up');
-        li.querySelector('.hx-dot').setAttribute('title', d['hx.live.online']);
-        li.querySelector('.sr-only').textContent = d['hx.live.online'];
-        val.textContent = fill(d['hx.live.products'], { n: fmt(s.total) });
-      }catch(e){
-        li.classList.add('is-down');
-        val.textContent = d['hx.live.offline'];
-      }
-    }));
-    box.classList.add('is-ready');
-
-    try{
-      const events = await fetchJSON(`https://api.github.com/users/${GH_USER}/events/public?per_page=20`);
-      const kinds = { PushEvent: 'hx.gh.push', CreateEvent: 'hx.gh.create' };
-      // Activité la plus récente par dépôt, deux dépôts au plus
-      const seen = new Set();
-      const picked = (Array.isArray(events) ? events : [])
-        .filter(ev => ev.repo && ev.created_at)
-        .sort((x, y) => y.created_at.localeCompare(x.created_at))
-        .filter(ev => !seen.has(ev.repo.name) && seen.add(ev.repo.name))
-        .slice(0, 2);
-      if(!picked.length) return;
-      const ul = box.querySelector('.hx-live-gh');
-      ul.replaceChildren(...picked.map(ev => {
-        const li = document.createElement('li');
-        const repo = ev.repo.name.split('/').pop();
-        const [before, after] = fill(d[kinds[ev.type] || 'hx.gh.other'], { repo: '\u0000' }).split('\u0000');
-        const a = document.createElement('a');
-        a.href = `https://github.com/${ev.repo.name}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = repo;
-        const time = document.createElement('span');
-        time.className = 'hx-live-val'; time.textContent = `· ${relTime(ev.created_at)}`;
-        li.append((lang() === 'fr' ? 'GitHub : ' : 'GitHub: ') + before, a, after || '', ' ', time);
-        return li;
-      }));
-      ul.classList.add('is-ready');
-    }catch(e){
-      // API GitHub indisponible ou quota atteint : la ligne reste masquée
-    }
-  }
-  if(document.readyState === 'complete') idle(live, 1500);
-  else window.addEventListener('load', () => idle(live, 1500));
-
-  /* ------------------------------------------------------------------
-     5. Parallaxe à la souris (photo et conversation)
-     ------------------------------------------------------------------ */
-  if(finePointer && !reduced){
-    const layers = [...hero.querySelectorAll('[data-depth]')];
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const tick = () => {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      layers.forEach(l => {
-        const k = parseFloat(l.dataset.depth);
-        l.style.transform = `translate3d(${(x * k).toFixed(2)}px, ${(y * k).toFixed(2)}px, 0)`;
-      });
-      raf = (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) ? requestAnimationFrame(tick) : 0;
-    };
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width * 2 - 1;
-      ty = (e.clientY - r.top) / r.height * 2 - 1;
-      if(!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if(!raf) raf = requestAnimationFrame(tick); });
-  }
+  if(autoplay) playOnce();
 
 })();

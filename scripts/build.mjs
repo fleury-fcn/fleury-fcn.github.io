@@ -1,6 +1,6 @@
 // Génère les pages statiques FR (/index.html) et EN (/en/index.html) à partir de
 // src/template.html et des dictionnaires src/i18n/*.json, puis copie les
-// bibliothèques et polices dans assets/. Usage : npm run build
+// polices dans assets/. Usage : npm run build
 //
 // Conventions du gabarit :
 //   data-i18n="clé"            → contenu de l'élément (vide dans le gabarit)
@@ -71,23 +71,11 @@ for (const lang of Object.keys(LANGS)) {
   writeFileSync(`assets/i18n/${lang}.json`, JSON.stringify(dicts[lang]));
 }
 
-// Bibliothèques (chargées uniquement si les animations sont actives)
-mkdirSync('assets/vendor', { recursive: true });
-const vendor = {
-  'node_modules/gsap/dist/gsap.min.js': 'gsap.min.js',
-  'node_modules/gsap/dist/ScrollTrigger.min.js': 'ScrollTrigger.min.js',
-  'node_modules/gsap/dist/SplitText.min.js': 'SplitText.min.js',
-  'node_modules/lenis/dist/lenis.min.js': 'lenis.min.js'
-};
-for (const [src, dst] of Object.entries(vendor)) copyFileSync(src, `assets/vendor/${dst}`);
-
 // Polices auto-hébergées (sous-ensemble latin)
 mkdirSync('assets/fonts', { recursive: true });
 const fonts = [
-  'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
-  'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
-  'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2',
-  'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2'
+  'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
+  'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'
 ];
 for (const f of fonts) copyFileSync(f, `assets/fonts/${f.split('/').pop()}`);
 
@@ -109,4 +97,4 @@ writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
   </url>
 </urlset>
 `);
-console.log('✓ assets/i18n, assets/vendor, assets/fonts, sitemap.xml');
+console.log('✓ assets/i18n, assets/fonts, sitemap.xml');

@@ -1,17 +1,12 @@
 // Portfolio — Fleury Niyokwizera
-// Script principal, toujours chargé : navigation, thème, langue, contact,
-// stats GitHub, panneau de détail des projets. Les animations lourdes
-// (GSAP, Lenis, canvas) sont chargées à la demande par loadMotion().
+// Navigation, thème, langue, contact, filtre des projets, barre de synchronisation.
 
 (function(){
   'use strict';
 
   const root = document.documentElement;
-  const GH_USER = 'fleury-fcn';
-  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dicts = {};
-  const idle = (fn, ms) => window.requestIdleCallback ? requestIdleCallback(fn, { timeout: ms }) : setTimeout(fn, ms);
 
   /* ---------------------------------------------------------------
      En-tête : état au scroll, menu mobile, lien actif
@@ -45,17 +40,17 @@
   document.querySelectorAll('main > section[id]').forEach(s => spy.observe(s));
 
   /* ---------------------------------------------------------------
-     Thème : sombre par défaut, clair au choix (mémorisé)
+     Thème : clair par défaut, sombre au choix (mémorisé)
      --------------------------------------------------------------- */
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(theme){
-    if(theme === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
-    themeMeta.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#060a18');
+    if(theme === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    themeMeta.setAttribute('content', theme === 'dark' ? '#0c1230' : '#1D35D8');
     document.dispatchEvent(new CustomEvent('themechange'));
   }
   applyTheme(root.dataset.theme);
   document.querySelector('.theme-btn').addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     try{ localStorage.setItem('fn-theme', next); }catch(e){}
   });
@@ -158,138 +153,39 @@
   });
 
   /* ---------------------------------------------------------------
-     Stats GitHub en direct : bloc affiché seulement si l'API répond
+     Projets : filtre par domaine (transition native si disponible)
      --------------------------------------------------------------- */
-  (function githubStats(){
-    const box = document.querySelector('.gh');
-    if(!box) return;
-    const run = async () => {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 6000);
-      try{
-        const [u, r] = await Promise.all([
-          fetch(`https://api.github.com/users/${GH_USER}`, { signal: ctrl.signal }),
-          fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`, { signal: ctrl.signal })
-        ]);
-        if(!u.ok || !r.ok) return;
-        const user = await u.json();
-        const repos = await r.json();
-        if(!Array.isArray(repos)) return;
-        const stars = repos.reduce((s, x) => s + (x.stargazers_count || 0), 0);
-        const last = repos.map(x => x.pushed_at).filter(Boolean).sort().pop();
-        const set = (k, v) => { const el = box.querySelector(`[data-gh="${k}"]`); if(el) el.textContent = v; };
-        const fmtNum = n => Number(n || 0).toLocaleString(root.lang);
-        set('repos', fmtNum(user.public_repos));
-        set('followers', fmtNum(user.followers));
-        set('stars', fmtNum(stars));
-        set('updated', last ? new Date(last).toLocaleDateString(root.lang, { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—');
-        box.hidden = false;
-      }catch(e){
-        // API indisponible, quota atteint ou délai dépassé : le bloc reste masqué
-      }finally{
-        clearTimeout(timer);
-      }
+  const items = [...document.querySelectorAll('[data-k]')];
+  const others = document.querySelector('.others');
+  document.querySelectorAll('.filter button').forEach((btn, _, all) => btn.addEventListener('click', () => {
+    const f = btn.dataset.f;
+    const apply = () => {
+      all.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach(el => { el.hidden = f !== 'all' && !el.dataset.k.split(' ').includes(f); });
+      others.hidden = !others.querySelector('[data-k]:not([hidden])');
     };
-    // Ne lance la requête que lorsque la section Contact approche
-    const io = new IntersectionObserver(entries => {
-      if(entries.some(e => e.isIntersecting)){ io.disconnect(); run(); }
-    }, { rootMargin: '400px' });
-    io.observe(document.getElementById('contact'));
+    if(document.startViewTransition && !reducedMotion) document.startViewTransition(apply); else apply();
+  }));
+
+  /* ---------------------------------------------------------------
+     Barre 9 h → 55 min : le compteur suit la barre, une seule fois
+     --------------------------------------------------------------- */
+  (function syncBar(){
+    const v = document.querySelector('.sync-v');
+    if(!v || reducedMotion) return;
+    const final = v.textContent, t0 = performance.now() + 500, dur = 1800;
+    root.classList.add('run-sync');
+    const frame = now => {
+      const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - t, 3);
+      const min = Math.round(540 - 485 * e);
+      if(t < 1){
+        v.textContent = min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}` : `${min} min`;
+        requestAnimationFrame(frame);
+      } else v.textContent = final;
+      document.querySelector('.fill').style.transform = `scaleX(${min / 540})`;
+    };
+    requestAnimationFrame(frame);
   })();
-
-  /* ---------------------------------------------------------------
-     Projets : panneau de détail (dialog). Sans JS, <details> suffit.
-     --------------------------------------------------------------- */
-  (function projectPanel(){
-    if(typeof HTMLDialogElement !== 'function') return;
-    const panel = document.createElement('dialog');
-    panel.className = 'panel';
-    panel.setAttribute('aria-labelledby', 'panel-title');
-    document.body.appendChild(panel);
-    let opener = null;
-
-    function open(card){
-      opener = card.querySelector('summary');
-      const tag = card.querySelector('.card-tag');
-      const title = card.querySelector('h4');
-      const desc = card.querySelector(':scope > p:not(.card-tag)');
-      const chips = card.querySelector(':scope > .chips');
-      const body = card.querySelector('.more-body');
-      panel.innerHTML = `
-        <button class="panel-close" type="button" aria-label="${root.lang === 'en' ? 'Close' : 'Fermer'}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <p class="card-tag">${tag ? tag.innerHTML : ''}</p>
-        <h3 id="panel-title">${title ? title.innerHTML : ''}</h3>
-        <p class="panel-desc">${desc ? desc.innerHTML : ''}</p>
-        ${body ? body.innerHTML : ''}
-        ${chips ? chips.outerHTML : ''}`;
-      panel.querySelector('.panel-close').addEventListener('click', () => panel.close());
-      panel.showModal();
-      document.dispatchEvent(new CustomEvent('panel', { detail: true }));
-    }
-
-    panel.addEventListener('close', () => {
-      document.dispatchEvent(new CustomEvent('panel', { detail: false }));
-      if(opener) opener.focus();
-    });
-    panel.addEventListener('click', e => { if(e.target === panel) panel.close(); }); // clic sur le fond
-
-    document.querySelectorAll('.card .more summary').forEach(summary => {
-      summary.addEventListener('click', e => {
-        e.preventDefault();
-        open(summary.closest('.card'));
-      });
-    });
-  })();
-
-  /* ---------------------------------------------------------------
-     Lueur qui suit le curseur + inclinaison 3D légère
-     --------------------------------------------------------------- */
-  if(finePointer && !reducedMotion){
-    document.querySelectorAll('.tile, .card').forEach(el => {
-      const tilt = el.classList.contains('card');
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--mx', `${x * 100}%`);
-        el.style.setProperty('--my', `${y * 100}%`);
-        if(tilt) el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 6}deg) translateY(-2px)`;
-      });
-      if(tilt) el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-  }
-
-  /* ---------------------------------------------------------------
-     Chargement différé des animations (GSAP, Lenis) et du canvas
-     --------------------------------------------------------------- */
-  function loadScript(src){
-    return new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = src; s.async = false;
-      s.onload = resolve; s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-
-  function revealAll(){ root.classList.remove('motion'); }
-
-  if(root.classList.contains('motion')){
-    // Filet de sécurité : si les animations ne démarrent pas, tout s'affiche
-    const safety = setTimeout(revealAll, 3500);
-    const libs = ['/assets/vendor/gsap.min.js', '/assets/vendor/ScrollTrigger.min.js', '/assets/vendor/SplitText.min.js'];
-    if(finePointer) libs.push('/assets/vendor/lenis.min.js');
-    Promise.all(libs.map(loadScript))
-      .then(() => loadScript('/assets/js/motion.js'))
-      .then(() => clearTimeout(safety))
-      .catch(revealAll);
-  }
-
-  if(!reducedMotion){
-    const startCanvas = () => loadScript('/assets/js/hero-canvas.js').catch(() => {});
-    if(document.readyState === 'complete') idle(startCanvas, 300);
-    else window.addEventListener('load', () => idle(startCanvas, 300));
-  }
 
   window.FN = { t, getDict, getLang: () => currentLang };
 })();
