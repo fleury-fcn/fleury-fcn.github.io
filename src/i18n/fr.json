@@ -200,5 +200,13 @@
   "p11.d1": "Architecture médaillon (Bronze, Silver) avec Delta Lake et Change Data Feed.",
   "p11.d2": "UPSERT idempotent, déduplication et réconciliation automatisée.",
   "es.v4a": "Français",
-  "es.v4b": "Anglais avancé"
+  "es.v4b": "Anglais avancé",
+  "f6.alt": "Graphique du tableau de bord Databricks : évolution sur un an du nombre de courses par jour, dans la zone à péage et ailleurs",
+  "p12.desc": "Une plateforme de données complète sur Azure Databricks : 127,8 M de lignes, des fichiers bruts jusqu'à la prévision.",
+  "p12.d1": "Architecture médaillon (Bronze, Silver, Gold) en pipeline déclaratif : chaque ligne source est retrouvée, valide, en quarantaine ou comptée comme doublon.",
+  "p12.d2": "Tableau de bord, assistant Genie et prévision de la demande : erreur de 14,7 %, contre 17,7 % pour la meilleure prévision simple.",
+  "p12.d3": "Déploiement automatique sur Azure par GitHub Actions, sans secret stocké ; 98 tests unitaires et 306 contrôles de bout en bout réussis.",
+  "l.readme": "Lire le README",
+  "p12.readmeHref": "https://github.com/fleury-fcn/DataBricks_project/blob/main/README.fr.md",
+  "s1.quality": "Qualité et gouvernance des données"
 }

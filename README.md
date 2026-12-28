@@ -10,6 +10,7 @@ Portfolio of **Fleury Niyokwizera**, Data Engineer and first-year Master's stude
 
 - 🤖 **Halal Assistant**: an AI agent (RAG on pgvector + Claude via OpenRouter) built into [HalalOpenFoodFacts.org](https://halalopenfoodfacts.org) and [HalalOpenBeautyFacts.org](https://halalopenbeautyfacts.org). Responses in under 3 s, 85% accuracy on 200 test questions.
 - 🗄️ **Two open source data platforms** in production: 4.5M+ products, sync time cut from 9 h to 55 min, 25,000 Celery tasks a day, 99.5% availability.
+- 🧱 **[NYC Taxi Lakehouse](https://github.com/fleury-fcn/DataBricks_project)**: an end-to-end data platform on Azure Databricks. 127.8M rows, medallion pipeline, Unity Catalog, dashboard, demand forecast and automated deployment.
 - 📊 Big data (PySpark, 40M rides), automated price tracking (PriceWatch), machine learning on insurance data (fraud, health costs) and applied statistics projects.
 
 ## 🖥️ About this site

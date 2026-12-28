@@ -13,6 +13,7 @@ const jobs = [
   ['assets/img/halal-assistant-hoff.jpg', 'shot-hoff', [800, 1600], ['avif', 'jpg']],
   ['assets/shots/pricewatch.png', 'shot-pricewatch', [800, 1600], ['avif', 'jpg']],
   ['assets/shots/fraud.png', 'shot-fraud', [800, 1600], ['avif', 'jpg']],
+  ['assets/shots/databricks.png', 'shot-databricks', [800, 1600], ['avif', 'jpg']],
   ['assets/shots/health.png', 'shot-health', [800, 1600], ['avif', 'jpg']]
 ];
 

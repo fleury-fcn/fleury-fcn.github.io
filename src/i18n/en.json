@@ -200,5 +200,13 @@
   "p11.d1": "Medallion architecture (Bronze, Silver) with Delta Lake and Change Data Feed.",
   "p11.d2": "Idempotent UPSERT, deduplication and automated reconciliation.",
   "es.v4a": "French",
-  "es.v4b": "Advanced English"
+  "es.v4b": "Advanced English",
+  "f6.alt": "Databricks dashboard chart: change over one year in trips per day, inside the congestion zone and elsewhere",
+  "p12.desc": "A complete data platform on Azure Databricks: 127.8M rows, from raw files to a forecast.",
+  "p12.d1": "Medallion architecture (Bronze, Silver, Gold) as a declarative pipeline: every source row is accounted for, as valid, quarantined or counted as a duplicate.",
+  "p12.d2": "Dashboard, Genie assistant and demand forecast: 14.7% error, against 17.7% for the best simple forecast.",
+  "p12.d3": "Automatic deployment on Azure with GitHub Actions and no stored secret; 98 unit tests and 306 end-to-end checks passed.",
+  "l.readme": "Read the README",
+  "p12.readmeHref": "https://github.com/fleury-fcn/DataBricks_project/blob/main/README.md",
+  "s1.quality": "Data quality and governance"
 }
